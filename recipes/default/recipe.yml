@@ -10,6 +10,7 @@ install:
   - manage_display
   - pathauto
   - text
+  - text_with_summary
 config:
   strict: false
   actions:

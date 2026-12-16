@@ -6,6 +6,7 @@ dependencies:
     - node.type.webdoc
   module:
     - text
+    - text_with_summary
 id: node.webdoc.body
 field_name: body
 entity_type: node
