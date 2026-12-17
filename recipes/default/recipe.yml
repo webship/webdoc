@@ -5,12 +5,13 @@ install:
   - book
   - node
   - menu_ui
-  - layout_builder
-  - layout_discovery
   - manage_display
   - pathauto
+  - rest
+  - serialization
   - text
   - text_with_summary
+  - views
 config:
   strict: false
   actions:

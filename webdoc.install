@@ -7,6 +7,7 @@
 
 use Drupal\Core\Recipe\Recipe;
 use Drupal\Core\Recipe\RecipeRunner;
+use Drupal\Core\Serialization\Yaml;
 
 /**
  * Implements hook_install().
@@ -14,4 +15,28 @@ use Drupal\Core\Recipe\RecipeRunner;
 function webdoc_install() {
   $default_recipe = Recipe::createFromDirectory(__DIR__ . '/recipes/default');
   RecipeRunner::processRecipe($default_recipe);
+}
+
+/**
+ * Show the body and the book navigation on a page; add the documentation index view.
+ */
+function webdoc_update_11401(): string {
+  \Drupal::service('module_installer')->install(['rest', 'serialization', 'views']);
+  $dir = __DIR__ . '/recipes/default/config';
+  $factory = \Drupal::configFactory();
+  foreach (['core.entity_view_display.node.webdoc.default', 'core.entity_view_display.node.webdoc.full', 'views.view.webdoc_index'] as $name) {
+    $data = Yaml::decode(file_get_contents("$dir/$name.yml"));
+    $config = $factory->getEditable($name);
+    if ($uuid = $config->get('uuid')) {
+      $data['uuid'] = $uuid;
+    }
+    if ($name !== 'views.view.webdoc_index' && ($hidden = $config->get('hidden'))) {
+      // A site's own fields on the page type stay hidden rather than being forgotten.
+      $data['hidden'] = $data['hidden'] + array_fill_keys(array_keys(array_diff_key($hidden, $data['content'])), TRUE);
+    }
+    $config->setData($data)->save();
+  }
+  // The index view brings a route: /docs/index.json.
+  \Drupal::service('router.builder')->setRebuildNeeded();
+  return 'The documentation pages show the body and the book navigation; the index view serves them as JSON at /docs/index.json?_format=json.';
 }
