@@ -13,6 +13,7 @@ Feature: Book navigation block on Web Doc pages
     Then I should see "has been created"
      And I should see "Navigated Doc"
 
-  Scenario: The webdoc full view mode is managed by Layout Builder (Book navigation lives in the layout)
+  Scenario: The webdoc full view mode shows the Book navigation as a field, not in a layout
     When I navigate to "/admin/structure/types/manage/webdoc/display/full"
-    Then I should see "Manage layout"
+    Then I should see "Book navigation"
+     And I should not see "Manage layout"
