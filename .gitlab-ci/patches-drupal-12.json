@@ -1,7 +1,0 @@
-{
-  "patches": {
-    "drupal/manage_display": {
-      "Issue #3599928: Automated Drupal 12 compatibility fixes for manage_display 3.x-dev": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/manage_display--2026-10-01--3599928--mr-29.patch"
-    }
-  }
-}
